@@ -10,6 +10,10 @@
     <meta property="og:image" content="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop">
     <meta property="og:type" content="website">
 
+    <!-- Website Favicon & Phone Home Screen Logo -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="theme-color" content="#1e3a8a">
     <link rel="manifest" href="manifest.json">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -170,7 +174,6 @@
             </div>
         </div>
     </div>
-
     <!-- Header Navbar -->
     <nav id="nav-banner" class="bg-blue-900 text-white shadow-md bg-cover bg-center transition-all duration-300 relative cursor-pointer py-8 md:py-12" style="background-image: none;" onclick="openMainBannerPreview()">
         <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -335,7 +338,6 @@
                     <span class="text-[10px] font-bold text-pink-900 mt-1 block">မ (၄)</span>
                 </div>
 
-                <!-- Avatar မိန်းကလေးပုံ အသစ်များ (ပေးထားသော URL များ) -->
                 <div onclick="selectUserAvatar('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEuAQBDxK-zfzyQTFvPSP5ihnDhFL9hL6kE1UQ4PZZbQ_yJ_CFZqZBFP_T&s=10')" class="avatar-option border-2 border-transparent hover:border-pink-600 rounded-xl p-2 cursor-pointer transition text-center bg-pink-50">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEuAQBDxK-zfzyQTFvPSP5ihnDhFL9hL6kE1UQ4PZZbQ_yJ_CFZqZBFP_T&s=10" class="w-16 h-16 mx-auto rounded-full object-cover bg-white p-0.5">
                     <span class="text-[10px] font-bold text-pink-900 mt-1 block">မ (၅)</span>
@@ -516,7 +518,6 @@
             </form>
         </div>
     </div>
-
     <!-- Authors Side Menu Drawer -->
     <div id="authors-side-menu" class="fixed inset-y-0 left-0 w-80 bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col border-r">
         <div class="bg-indigo-900 text-white p-4 flex justify-between items-center">
@@ -773,7 +774,6 @@
             </div>
         </div>
     </div>
-
     <!-- Image Library Modal -->
     <div id="image-library-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex justify-center items-center z-50 p-4">
         <div class="bg-white rounded-xl p-6 w-full max-w-3xl shadow-2xl max-h-[90vh] overflow-y-auto flex flex-col">
@@ -1006,7 +1006,6 @@
             </div>
         </div>
     </div>
-
     <!-- Full Image Zoom Modal -->
     <div id="image-zoom-modal" class="fixed inset-0 bg-black bg-opacity-90 hidden flex justify-center items-center z-[100] p-4 cursor-pointer" onclick="closeImageZoom()">
         <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
@@ -1251,11 +1250,10 @@
             </form>
         </div>
     </div>
-
     <!-- Firebase SDK & App Logic -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, doc, updateDoc, deleteDoc, setDoc, onSnapshot, query, getDocs, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, setDoc, onSnapshot, query, getDocs, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyChBNizWMcHdGIsz8fImNbiV1E6WrTBkec",
@@ -1268,10 +1266,8 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        
-        const db = initializeFirestore(app, {
-            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-        });
+        // persistentLocalCache Error ကြောင့် ဖုန်း Browser များတွင် စာမပေါ်သည့်ပြဿနာကို ပြင်ဆင်ပြီး
+        const db = getFirestore(app);
 
         window.compressImageToBase64 = function(file, maxWidth = 800, quality = 0.7) {
             return new Promise((resolve, reject) => {
@@ -1318,24 +1314,7 @@
                 "https://lh3.googleusercontent.com/grass-cs/AABkmLex31MsP49IWdkaQFvn8wzJTiCA_nX2wAH9mn2fhyM1MLzCTPRr_N2gUeF5AFaCenOR2O1ld_yXhHt5lPkbWCjMkRmKicHlw06RovcZvdDKzguQqGgKvwdDZnx1u_aVnWZE3mw4HI2_Q8A=s1424-w720-h1424-rw",
                 "https://lh3.googleusercontent.com/grass-cs/AABkmLfiAi0WxENqMQD5lv8QZ3LU08QWjy1UzTBmPE2wyfyo488Y-0WqwQS8mnVDqmczlPDOOEEOBbAlDwKtyZKMzu8Df3JRFsx7ZTDbiLDWgEqwVf8LUIpmxZqdOcL8ynvgYln7VlU=s1424-w720-h1424-rw"
             ],
-            textContent: `2026-2027 ACADEMY YEAR
-
-MRPST
-ကျောင်းသား လူသစ်စုဆောင်းမှု ကြော်ငြာခြင်း
-1. MRPST ကျောင်းသည် ဘုရားသခင်၏နိုင်ငံတော်တည်ထောင်ရန် အဓိကရည်ရွယ်ထား၍ ၂၀၀၇ ခုနှစ် စတင်ဖွင့်လှစ်ခဲ့ပါသည်။ 
-2. Theology Department and E.C.E. (Early Childhood Education) Department
-3. Education Course & Qualification, Documents
-- (1) Theology Department - 4 years, E.C.E. Department - 3 years
-- (2) တက္ကသိုလ်ဝင်တန်းအောင်လက်မှတ်၊ မှတ်ပုံတင်ကဒ်ပြားနှင့် သက်သေခံချက်၊ သင်းအုပ်တစ်ဦး၏ထောက်ခံချက်
-4. Faculties - Ph.D. & candidates (4 per.) and Th.M. & M.A. (4 per.)
-5. Accreditation (အသိအမှတ်ပြုသောကျောင်းများ) - MEGST, Northwest Univ.(South Africa) 
-6. အာရုံဦးဆုတောင်းခြင်း၊ Q.T. Time, Main Subjects(Theology & E.C.C.D. course), Music, Computer, Tae Kwon Do, ကျောင်း(၄)နှစ်ပြီးအောင် သင်ယူတတ်မြောက်ပြီးနောက် သာသနာကို လက်တွေ့ လုပ်ဆောင်နိုင်ရန် အခွင့်အလမ်းများရှိခြင်း
-7. School fee ထောက်ပံ့ခြင်းနှင့် Further Study အတွက် ထောက်ပံ့ခြင်း (standard ရှိသည်။)
-8. ဆက်သွယ်ရန် ၀၉၅163652၊ ဝ၉၄3191443၊ ၁၉၉67825291
-9. လိပ်စာ - No.285, Kaya(10) St. Thinganggun Gyi village, Mingalardon T/S, Yangon (Google Map တွင် MRPST နှင့် ရှာတွေ့ရသည်။)
-PRESBYTERIAN
-SCHOOL
-Myanmar Reformed Presbyterian School of Theology (MRPST)`
+            textContent: `2026-2027 ACADEMY YEAR\n\nMRPST\nကျောင်းသား လူသစ်စုဆောင်းမှု ကြော်ငြာခြင်း\n1. MRPST ကျောင်းသည် ဘုရားသခင်၏နိုင်ငံတော်တည်ထောင်ရန် အဓိကရည်ရွယ်ထား၍ ၂၀၀၇ ခုနှစ် စတင်ဖွင့်လှစ်ခဲ့ပါသည်။ \n2. Theology Department and E.C.E. (Early Childhood Education) Department\n3. Education Course & Qualification, Documents\n- (1) Theology Department - 4 years, E.C.E. Department - 3 years\n- (2) တက္ကသိုလ်ဝင်တန်းအောင်လက်မှတ်၊ မှတ်ပုံတင်ကဒ်ပြားနှင့် သက်သေခံချက်၊ သင်းအုပ်တစ်ဦး၏ထောက်ခံချက်\n4. Faculties - Ph.D. & candidates (4 per.) and Th.M. & M.A. (4 per.)\n5. Accreditation (အသိအမှတ်ပြုသောကျောင်းများ) - MEGST, Northwest Univ.(South Africa) \n6. အာရုံဦးဆုတောင်းခြင်း၊ Q.T. Time, Main Subjects(Theology & E.C.C.D. course), Music, Computer, Tae Kwon Do, ကျောင်း(၄)နှစ်ပြီးအောင် သင်ယူတတ်မြောက်ပြီးနောက် သာသနာကို လက်တွေ့ လုပ်ဆောင်နိုင်ရန် အခွင့်အလမ်းများရှိခြင်း\n7. School fee ထောက်ပံ့ခြင်းနှင့် Further Study အတွက် ထောက်ပံ့ခြင်း (standard ရှိသည်။)\n8. ဆက်သွယ်ရန် ၀၉၅163652၊ ဝ၉၄3191443၊ ၁၉၉67825291\n9. လိပ်စာ - No.285, Kaya(10) St. Thinganggun Gyi village, Mingalardon T/S, Yangon (Google Map တွင် MRPST နှင့် ရှာတွေ့ရသည်။)\nPRESBYTERIAN\nSCHOOL\nMyanmar Reformed Presbyterian School of Theology (MRPST)`
         };
 
         let mrpstBase64Images = [];
@@ -1481,7 +1460,6 @@ Myanmar Reformed Presbyterian School of Theology (MRPST)`
                 gate.classList.remove('hidden');
             }
         }
-
         window.openAvatarSelectModal = function() {
             document.getElementById('avatar-select-modal').classList.remove('hidden');
         }
@@ -3096,6 +3074,8 @@ Myanmar Reformed Presbyterian School of Theology (MRPST)`
                 if(currentActivePostId) renderFeedbacks(currentActivePostId);
                 hideLoadingScreen();
             }, (error) => {
+                console.error("Firestore Error:", error);
+                showToast("Firebase မှ ဒေတာယူရာတွင် အမှားရှိပါသည်: " + error.message, "error");
                 hideLoadingScreen();
             });
         }
@@ -3120,7 +3100,6 @@ Myanmar Reformed Presbyterian School of Theology (MRPST)`
                 renderPendingManagerUI();
             });
         }
-
         window.openPendingModal = function() { document.getElementById('pending-modal').classList.remove('hidden'); }
         window.closePendingModal = function() { document.getElementById('pending-modal').classList.add('hidden'); }
 
@@ -3333,7 +3312,6 @@ Myanmar Reformed Presbyterian School of Theology (MRPST)`
                 grid.appendChild(card);
             });
         }
-
         window.filterCategory = function(cat) { 
             currentFilter = cat; 
             renderCategoryUI(); 
@@ -3350,7 +3328,6 @@ Myanmar Reformed Presbyterian School of Theology (MRPST)`
             document.getElementById('read-category').textContent = post.category;
             document.getElementById('read-author').textContent = post.author ? `စာရေးသူ - ${post.author}` : '';
             
-            // Format and display upload date (⏳D..M..Y⏳)
             const uploadDateEl = document.getElementById('read-upload-date');
             if (post.createdAt) {
                 const dateObj = new Date(post.createdAt);
